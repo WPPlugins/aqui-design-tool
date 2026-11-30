@@ -1,0 +1,105 @@
+/* The aqui screen inside WordPress. Loaded on that screen only.
+   WordPress's own lettering throughout: nothing is fetched from outside. */
+
+.aquidt-wrap { max-width: 660px; }
+.aquidt-notice { margin: 12px 0 0; }
+
+.aquidt-card {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 8px;
+	padding: 28px 28px 26px;
+	margin-top: 16px;
+}
+.aquidt-mark { display: block; height: 34px; width: auto; margin: 0 0 18px -4px; }
+
+.aquidt-big {
+	margin: 0 0 10px;
+	font-size: 30px;
+	line-height: 1.12;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	color: #0d1414;
+}
+.aquidt-body { margin: 0 0 18px; max-width: 52ch; font-size: 15px; line-height: 1.5; color: #2b3437; }
+.aquidt-small { margin: 16px 0 0; font-size: 13px; line-height: 1.5; color: #5b6668; }
+.aquidt-problem {
+	margin: 0 0 18px;
+	padding: 10px 12px;
+	border-left: 4px solid #d63638;
+	background: #fcf0f1;
+	font-size: 14px;
+	line-height: 1.45;
+	color: #1d2327;
+}
+
+/* The one main button on each face of the screen. */
+.aquidt-go,
+.aquidt-go:visited {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 52px;
+	padding: 0 26px;
+	border: 0;
+	border-radius: 14px;
+	background: #0d1414;
+	color: #fff;
+	font-size: 16px;
+	font-weight: 700;
+	text-decoration: none;
+	cursor: pointer;
+}
+.aquidt-go:hover,
+.aquidt-go:focus { background: #1c2a2a; color: #fff; }
+.aquidt-go:focus-visible { outline: 2px solid #13a9b6; outline-offset: 2px; }
+
+.aquidt-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+.aquidt-quiet { font-size: 13px; color: #b32d2e; }
+.aquidt-keep { font-size: 15px; font-weight: 600; color: #0d1414; padding: 12px 6px; }
+
+.aquidt-done { display: flex; align-items: center; gap: 14px; margin: 0 0 12px; }
+.aquidt-done .aquidt-big { margin: 0; }
+.aquidt-tick {
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	background: #13a9b6;
+}
+/* The tick pops once, on the visit that connected the site. */
+.aquidt-tick-new { animation: aquidt-pop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) backwards; }
+.aquidt-tick-new path { stroke-dasharray: 34; animation: aquidt-draw 0.45s ease-out 0.45s backwards; }
+@keyframes aquidt-pop { 0% { transform: scale(0.2); } 60% { transform: scale(1.14); } 100% { transform: scale(1); } }
+@keyframes aquidt-draw { from { stroke-dashoffset: 34; } }
+
+/* A drawing of a page with the button in its corner. */
+.aquidt-peek {
+	position: relative;
+	margin-top: 22px;
+	max-width: 300px;
+	height: 150px;
+	border: 1px solid #e5ecec;
+	border-radius: 12px;
+	background: #f6f9f9;
+	overflow: hidden;
+	padding: 34px 16px 0;
+}
+.aquidt-peek-bar { position: absolute; left: 0; right: 0; top: 0; height: 20px; background: #e5ecec; }
+.aquidt-peek-line { display: block; height: 9px; width: 62%; margin: 0 0 9px; border-radius: 4px; background: #dee6e6; }
+.aquidt-peek-wide { width: 82%; height: 13px; }
+.aquidt-peek-short { width: 40%; }
+.aquidt-peek-button { position: absolute; right: 12px; bottom: 12px; width: 108px; height: 26px; border-radius: 7px; background: #ff7665; }
+
+@media (max-width: 600px) {
+	.aquidt-card { padding: 22px 18px; }
+	.aquidt-big { font-size: 25px; }
+	.aquidt-go { width: 100%; box-sizing: border-box; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.aquidt-tick-new,
+	.aquidt-tick-new path { animation: none; }
+}
